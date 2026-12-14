@@ -13,7 +13,7 @@
 
 To run this website locally on your machine:
 
-1. Ensure you have [Hugo (Extended version)](https://gohugo.io/installation/) installed.
+1. Ensure you have [Hugo](https://gohugo.io/installation/) 0.170.0 or later and [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) installed (the versions CI uses are set in `.github/workflows/hugo.yml`).
 1. Clone this repository.
 1. Run the local development server:
 
