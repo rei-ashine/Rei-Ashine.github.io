@@ -26,8 +26,8 @@ concurrency:
 
 # Hugo 0.170.0+ compiles the theme's SCSS with Dart Sass only (LibSass and the "extended" build were removed)
 env:
-  HUGO_VERSION: 0.172.2
-  DART_SASS_VERSION: 1.109.0
+  HUGO_VERSION: 0.173.1
+  DART_SASS_VERSION: 2.3.0
 
 # Default to bash
 defaults:
