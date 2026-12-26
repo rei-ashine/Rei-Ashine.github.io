@@ -24,8 +24,10 @@ concurrency:
   group: ${{ github.ref == 'refs/heads/main' && 'pages' || format('build-{0}', github.ref) }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+# Hugo 0.170.0+ compiles the theme's SCSS with Dart Sass only (LibSass and the "extended" build were removed)
 env:
-  HUGO_VERSION: 0.165.0
+  HUGO_VERSION: 0.173.1
+  DART_SASS_VERSION: 2.3.0
 
 # Default to bash
 defaults:
@@ -49,7 +51,9 @@ jobs:
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
-          extended: true
+          extended: false
+          # Checked against the SHA-256 digest GitHub's release API reports before it is extracted
+          dart-sass-version: ${{ env.DART_SASS_VERSION }}
 
       - name: Build with Hugo
         env:
