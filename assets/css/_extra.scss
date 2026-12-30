@@ -9,6 +9,13 @@ body {
   margin-bottom: 2rem;
 }
 
+// Code with line numbers: the numbers are inline text, so the larger font size of
+// the surrounding <pre> made their lines about 1px taller than the code lines.
+// As a block, <code> sets the line height from its own font size in both columns.
+.highlight td code {
+  display: block;
+}
+
 // Phones and tablets: on every page the header fills the first screen, and the
 // content starts below it once the visitor scrolls, so the profile sits in the
 // same place when moving between pages.
