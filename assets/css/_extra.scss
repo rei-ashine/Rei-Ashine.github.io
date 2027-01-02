@@ -16,6 +16,14 @@ body {
   display: block;
 }
 
+// Long lines: keep the code column inside the page so that only the code scrolls
+// (its <pre> already has overflow: auto) and the line numbers stay in view.
+// max-width: 0 stops the cell from growing to fit its longest line.
+.highlight td:last-child {
+  width: 100%;
+  max-width: 0;
+}
+
 // Phones and tablets: on every page the header fills the first screen, and the
 // content starts below it once the visitor scrolls, so the profile sits in the
 // same place when moving between pages.

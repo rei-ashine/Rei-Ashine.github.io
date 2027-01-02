@@ -29,7 +29,17 @@
     {{- template "_internal/opengraph.html" . -}}
     {{- template "_internal/twitter_cards.html" . -}}
     <link rel="canonical" href="{{ .Permalink }}" />
-    {{ $style := resources.Get "css/main.scss" | resources.ExecuteAsTemplate "css/main.scss" . | toCSS | minify | fingerprint -}}
+    {{- /* Join the variables, the theme's partials and _extra.scss before compiling: Sass is dropping @import, and the partials share plain variables, which @use would not pass on. */ -}}
+    {{- $scss := slice (resources.Get "css/main.scss" | resources.ExecuteAsTemplate "css/variables.scss" .) -}}
+    {{- range slice "_base" "components/_app" "components/_error_404" "components/_icon" "components/_pagination" "components/_post" "components/_posts_list" "components/_tag" "components/_tags_list" "_extra" -}}
+      {{- $path := printf "css/%s.scss" . -}}
+      {{- with resources.Get $path -}}
+        {{- $scss = $scss | append . -}}
+      {{- else -}}
+        {{- errorf "Stylesheet part %q not found" $path -}}
+      {{- end -}}
+    {{- end }}
+    {{ $style := $scss | resources.Concat "css/main.scss" | toCSS | minify | fingerprint -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
